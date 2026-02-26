@@ -1,0 +1,231 @@
+{
+  "project": "Sentient Neural Core Portfolio",
+  "version": "1.0",
+  "global_constraints": {
+    "rendering": {
+      "fps_target": 60,
+      "cpu_frame_budget_ms": 5,
+      "max_pixel_ratio": 1.5
+    },
+    "geometry": {
+      "no_external_3d_assets": true,
+      "procedural_generation_only": true,
+      "use_buffer_geometry": true,
+      "use_instancing": true
+    },
+    "interaction": {
+      "primary": "MediaPipe Hands",
+      "fallback": "Mouse"
+    }
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "Initialize Project Architecture",
+      "depends_on": [],
+      "type": "foundation",
+      "prompt": "Create a Vite + TypeScript project using Three.js, GSAP, and MediaPipe Hands. Configure renderer with ACESFilmicToneMapping, physicallyCorrectLights, SRGBColorSpace. Establish animation loop.",
+      "validation": [
+        "Renderer initializes",
+        "Animation loop runs",
+        "No console errors"
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Scene and Camera Setup",
+      "depends_on": ["T1"],
+      "type": "foundation",
+      "prompt": "Create dark void scene with fog, perspective camera (45 FOV), ambient + central point light, resize handling.",
+      "validation": [
+        "Camera responsive to resize",
+        "Fog visible",
+        "Scene renders correctly"
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "Procedural Icosahedron Core",
+      "depends_on": ["T2"],
+      "type": "3d_core",
+      "prompt": "Generate IcosahedronGeometry(2,0), convert to BufferGeometry, apply semi-transparent refractive ShaderMaterial with Fresnel edge glow and breathing vertex displacement.",
+      "validation": [
+        "Core renders",
+        "Transparency correct",
+        "Breathing animation visible"
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "Face Decomposition System",
+      "depends_on": ["T3"],
+      "type": "3d_core",
+      "prompt": "Decompose icosahedron into individual triangle meshes with centroid pivots. Store original transforms. Implement explode() and reassemble().",
+      "validation": [
+        "Faces separate individually",
+        "Explosion moves outward",
+        "Reassembly restores exact original shape"
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "Instanced Particle System",
+      "depends_on": ["T3"],
+      "type": "particles",
+      "prompt": "Create 600-1000 glowing particles using InstancedMesh. Add orbital drift and noise motion. Implement contract(), expand(), organizeIntoClusters().",
+      "validation": [
+        "Particles render inside core",
+        "Motion stable at 60fps",
+        "No individual mesh allocations"
+      ]
+    },
+    {
+      "id": "T6",
+      "name": "Idle Breathing System",
+      "depends_on": ["T3", "T5"],
+      "type": "animation",
+      "prompt": "Implement sine-based breathing scale oscillation synced with particle brightness. Avoid per-frame allocations.",
+      "validation": [
+        "Smooth oscillation",
+        "Particles pulse in sync",
+        "No GC spikes"
+      ]
+    },
+    {
+      "id": "T7",
+      "name": "Cursor Magnetic Tracking",
+      "depends_on": ["T2", "T3"],
+      "type": "interaction",
+      "prompt": "Implement mouse tracking via raycasting to invisible plane. Core rotates toward cursor with clamped inertia-based lerp.",
+      "validation": [
+        "Core tilts toward cursor",
+        "Rotation smooth",
+        "Tilt clamped"
+      ]
+    },
+    {
+      "id": "T8",
+      "name": "MediaPipe Hands Integration",
+      "depends_on": ["T7"],
+      "type": "interaction",
+      "prompt": "Integrate webcam hand tracking. Detect pinch and release gestures using thumb-index distance threshold. Expose isPinching, isReleasing, handPosition. Implement mouse fallback.",
+      "validation": [
+        "Webcam activates",
+        "Pinch detection reliable",
+        "Fallback works without webcam"
+      ]
+    },
+    {
+      "id": "T9",
+      "name": "Gesture State Machine",
+      "depends_on": ["T8"],
+      "type": "logic",
+      "prompt": "Implement deterministic state machine: IDLE → EXPLODING → CONTENT_MODE → REASSEMBLING. Prevent double triggers.",
+      "validation": [
+        "Correct transitions",
+        "No duplicate explosions",
+        "Clean return to IDLE"
+      ]
+    },
+    {
+      "id": "T10",
+      "name": "Physics-Based Explosion",
+      "depends_on": ["T4", "T5", "T9"],
+      "type": "animation",
+      "prompt": "Implement outward velocity explosion with cubic-out easing and rotational torque. Reassembly uses magnetic cubic-in-out easing.",
+      "validation": [
+        "Explosion duration 600-900ms",
+        "Energetic outward motion",
+        "Smooth magnetic return"
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "Post-Processing Effects",
+      "depends_on": ["T10"],
+      "type": "rendering",
+      "prompt": "Add EffectComposer with UnrealBloomPass. Moderate strength, tuned threshold. Cap pixel ratio at 1.5.",
+      "validation": [
+        "Bloom visible on particles",
+        "No major FPS drop"
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "3D to 2D Projection System",
+      "depends_on": ["T10"],
+      "type": "hybrid_rendering",
+      "prompt": "Implement world-to-screen projection utility. Sync HTML panels to shard anchor positions each frame.",
+      "validation": [
+        "Panels aligned with shards",
+        "Responsive to camera movement"
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "UI Shards Implementation",
+      "depends_on": ["T12"],
+      "type": "ui",
+      "prompt": "Create About glass panel, orbiting Skills ring, expandable Projects shards. Animate emergence during explosion.",
+      "validation": [
+        "UI appears after explosion",
+        "Hover expansion works",
+        "Panels positioned correctly"
+      ]
+    },
+    {
+      "id": "T14",
+      "name": "Re-Containment Orchestration",
+      "depends_on": ["T13"],
+      "type": "animation",
+      "prompt": "On release gesture, fade UI, pull panels inward, contract particles, reverse shard motion. Ensure exact transform restoration.",
+      "validation": [
+        "Clean visual reversal",
+        "No positional drift",
+        "State returns to IDLE"
+      ]
+    },
+    {
+      "id": "T15",
+      "name": "Performance Optimization Pass",
+      "depends_on": ["T14"],
+      "type": "optimization",
+      "prompt": "Profile frame time. Remove allocations, ensure instancing only, dispose unused geometries, disable unnecessary shadows.",
+      "validation": [
+        "Stable 60fps",
+        "CPU frame under 5ms",
+        "No memory leaks"
+      ]
+    },
+    {
+      "id": "T16",
+      "name": "Cinematic Motion Tuning",
+      "depends_on": ["T15"],
+      "type": "polish",
+      "prompt": "Use GSAP to refine explosion energy, magnetic reassembly, breathing subtlety, and camera micro-drift.",
+      "validation": [
+        "Explosion feels energetic",
+        "Reassembly feels smooth",
+        "Core feels alive"
+      ]
+    }
+  ],
+  "execution_order": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16"
+  ]
+}

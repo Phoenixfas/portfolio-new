@@ -1,0 +1,168 @@
+{
+    "project": "Cybersigilism Neural Core Aesthetic Upgrade",
+    "version": "2.0",
+    "scope": "visual_density_and_theme_upgrade_only",
+    "constraints": {
+        "fps_target": 60,
+        "no_heavy_textures": true,
+        "procedural_only": true,
+        "no_logic_refactor": true,
+        "preserve_existing_state_machine": true
+    },
+    "tasks": [
+        {
+            "id": "A1",
+            "name": "Atmospheric Deep Field Background",
+            "depends_on": [],
+            "type": "environment",
+            "prompt": "Replace flat background with radial gradient (#05060A edges to #0B0F19 center). Add animated low-frequency noise and subtle film grain overlay. Maintain extremely low contrast.",
+            "validation": [
+                "Background not pure black",
+                "Noise subtle and non-repetitive",
+                "No visible texture tiling"
+            ]
+        },
+        {
+            "id": "A2",
+            "name": "Massive Procedural Ghost Sigil",
+            "depends_on": [
+                "A1"
+            ],
+            "type": "environment",
+            "prompt": "Generate a large faint radial cybersigil glyph behind the core using thin vector lines and broken symmetry. Rotate slowly. Opacity < 0.07.",
+            "validation": [
+                "Sigil visible but subtle",
+                "Rotation extremely slow",
+                "Does not distract from core"
+            ]
+        },
+        {
+            "id": "A3",
+            "name": "Orbiting Micro Glyph Fragments",
+            "depends_on": [
+                "A2"
+            ],
+            "type": "environment",
+            "prompt": "Add 20–40 small floating glyph fragments at varying depths. Slight orbital motion. Use thin line geometry or shader lines.",
+            "validation": [
+                "Fragments distributed in depth",
+                "No heavy geometry count",
+                "Performance stable"
+            ]
+        },
+        {
+            "id": "A4",
+            "name": "Icosahedron Surface Sigil Etching",
+            "depends_on": [],
+            "type": "shader",
+            "prompt": "Modify core shader to overlay procedural thin-line sigil etchings across faces. Lines pulse faintly and appear embedded in glass. Use UV or barycentric coordinates.",
+            "validation": [
+                "Etchings visible at angles",
+                "Not overwhelming",
+                "Integrated into Fresnel effect"
+            ]
+        },
+        {
+            "id": "A5",
+            "name": "Internal Symbol Engine Upgrade",
+            "depends_on": [],
+            "type": "core_internal_structure",
+            "prompt": "Replace purely random particles with layered rotating inner rings, hex lattice cage, and central symbolic nucleus. Maintain instancing.",
+            "validation": [
+                "Multiple rotation layers visible",
+                "Center feels structured",
+                "Still 60fps"
+            ]
+        },
+        {
+            "id": "A6",
+            "name": "Energy Filament System",
+            "depends_on": [
+                "A4"
+            ],
+            "type": "shader",
+            "prompt": "Add animated energy filaments crawling across icosahedron faces using procedural noise-driven lines.",
+            "validation": [
+                "Subtle energy motion",
+                "No heavy texture sampling"
+            ]
+        },
+        {
+            "id": "A7",
+            "name": "Quadrant Density Anchors",
+            "depends_on": [
+                "A1"
+            ],
+            "type": "layout",
+            "prompt": "Add faint quadrant UI skeleton markers: top-left glyph cluster, top-right grid fragment, bottom-left micro HUD text, bottom-right numeric pulse counter.",
+            "validation": [
+                "Opacity below 0.1",
+                "Balanced layout",
+                "No empty large void areas"
+            ]
+        },
+        {
+            "id": "A8",
+            "name": "Vector Circuit Connections",
+            "depends_on": [
+                "A3",
+                "A7"
+            ],
+            "type": "layout",
+            "prompt": "Connect orbiting UI nodes using thin vector lines with faint electric pulse traveling between them.",
+            "validation": [
+                "Pulse animation subtle",
+                "Lines thin and sharp"
+            ]
+        },
+        {
+            "id": "A9",
+            "name": "Typography Overhaul",
+            "depends_on": [],
+            "type": "ui",
+            "prompt": "Replace standard UI typography with thin grotesk font and monospaced secondary font. Use extreme letter spacing and small caps.",
+            "validation": [
+                "Tracked typography applied",
+                "No default browser fonts"
+            ]
+        },
+        {
+            "id": "A10",
+            "name": "Cinematic Post-Processing",
+            "depends_on": [],
+            "type": "rendering",
+            "prompt": "Add subtle chromatic aberration, vignette, film grain, and very low-intensity lens distortion. Keep bloom restrained.",
+            "validation": [
+                "Subtle cinematic feel",
+                "No performance regression"
+            ]
+        },
+        {
+            "id": "A11",
+            "name": "Motion Layer Enhancement",
+            "depends_on": [
+                "A2",
+                "A5"
+            ],
+            "type": "animation",
+            "prompt": "Introduce multi-speed layered rotations, non-uniform breathing rhythm, and subtle camera micro-orbit drift.",
+            "validation": [
+                "Scene feels alive",
+                "Motion not chaotic"
+            ]
+        }
+    ],
+    "execution_order": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11"
+    ]
+}
